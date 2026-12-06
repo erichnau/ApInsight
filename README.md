@@ -70,36 +70,54 @@ python -m tkinter
 
 If this command produces the same error, Tcl/Tk is missing or incorrectly configured in the Python installation rather than the error originating from ApInsight. Repairing or reinstalling Python with Tcl/Tk support should resolve the problem.
 
-## Sample Data
+## User Documentation and Tutorials
 
-A sample archaeological GPR dataset is available from the separate [ApInsight-SampleData](https://github.com/erichnau/ApInsight-SampleData) repository.
+### Video tutorial
 
-The sample data can be used to explore the main ApInsight workflow without access to an existing ApRadar project. It includes processed `.fld` data and associated files required for testing the visualization and section-extraction functionality.
+A detailed video introduction to the ApInsight workflow and its principal functions is available on YouTube:
 
-A typical workflow is:
+[ApInsight – Introduction and User Guide](https://youtu.be/lIJPaZ917v4)
 
-1. Install and start ApInsight.
-2. Download the ApInsight sample dataset.
-3. Create or open an ApInsight project using the supplied `.fld` dataset.
-4. Browse the horizontal depth slices.
-5. Draw a section line across an area of interest.
-6. Open the section view to extract and inspect the corresponding vertical section through the 3D GPR volume.
+The tutorial covers project creation, data preprocessing, depth-slice visualization, measurement tools, arbitrary section extraction, topographic correction and data export.
 
-The sample dataset is also intended to provide a reproducible example for evaluating and testing ApInsight.
+The video was recorded using an earlier version of ApInsight. The installation procedure has since been simplified, but the principal analytical workflow remains the same.
 
-## Usage
+### Sample data
 
-To start the application, run:
+Sample archaeological GPR datasets are available from the separate [ApInsight-SampleData](https://github.com/erichnau/ApInsight-SampleData) repository.
 
-```bash
-python main.py
-```
+The datasets were collected at Lunde in Vestfold, Norway, within the Vestfold Monitoring Project (VEMOP). They include processed three-dimensional GPR volumes in the ApRadar `.fld` format and corresponding digital terrain models (DTMs).
 
-The main application window will open and provide access to the project, depth-slice, measurement, drawing, and section tools.
+These datasets allow users to explore and evaluate ApInsight without access to their own GPR data.
 
-A detailed video introduction to the ApInsight workflow and its principal functions is available here:
+### Worked example: Interactive section extraction
 
-https://youtu.be/lIJPaZ917v4
+The following example demonstrates the principal analytical workflow using the GPR dataset collected at Lunde on 10 June 2021.
+
+1. Install ApInsight according to the installation instructions above.
+2. Download and extract the sample dataset from the ApInsight-SampleData repository.
+3. Start ApInsight by running `apinsight`.
+4. Select **File → Create / Edit Project** and create a new project using `C_10062021.fld`.
+5. Associate the corresponding digital terrain model, `C_10062021_DTM_Float.tif`, with the dataset.
+6. Use **Check fld files** and **Check Depthslice Images** to preprocess the GPR volume and generate the horizontal depth-slice images as required.
+7. Save the project and open the resulting `.json` project file in the main application.
+8. Browse the horizontal depth slices and identify an area of interest.
+9. Select **Draw Section** and define a section line across one or more anomalies.
+10. Select **Show Section** to extract and display the corresponding vertical section through the three-dimensional GPR volume.
+
+![Interactive section extraction using the Lunde sample dataset](https://raw.githubusercontent.com/erichnau/ApInsight/main/images/C_10062021_section_example.png)
+
+*Example of interactive GPR analysis using the Lunde sample dataset. An arbitrary vertical section (A–B), approximately 7.4 m long, is extracted across several anomalies visible in the horizontal depth-slice image. The combined visualization allows their depth, vertical extent and spatial relationships to be examined.*
+
+With the section view open, users can explore additional functionality:
+
+- Interactive spatial communication between the horizontal depth slices and the vertical section.
+- Adjustment of the greyscale range to enhance the visibility of reflections.
+- Topographic correction using the associated DTM through **Add topography**.
+- Export of vertical section images in PNG format.
+- Export of section lines as Shapefiles for further analysis and interpretation in GIS software.
+
+Further details on these functions are provided in the video tutorial linked above.
 
 ## Testing
 
