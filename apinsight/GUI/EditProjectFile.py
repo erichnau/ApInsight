@@ -7,10 +7,11 @@ import threading
 from PIL import Image
 import platform
 
-from data.data_structure import load_json, save_project_info_to_json, add_data
-from GPR_func import read_fld
-from config_manager import ConfigurationManager
-from GPR_func.read_fld import create_depthslice_images
+from apinsight.data.data_structure import load_json, save_project_info_to_json, add_data
+from apinsight.GPR_func import read_fld
+from apinsight.config_manager import ConfigurationManager
+from apinsight.GPR_func.read_fld import create_depthslice_images
+from apinsight.paths import resource_path
 
 global edit_project_window
 
@@ -19,7 +20,7 @@ class ProjectGUI(Frame, object):
         super(ProjectGUI, self).__init__(master)
         self.pack()
 
-        self.config_manager = ConfigurationManager('config.ini')
+        self.config_manager = ConfigurationManager()
         self.use_compiled_exe = self.config_manager.get_boolean_option('Application', 'use_compiled_exe')
         self.vmin = int(self.config_manager.get_option('Greyscale', 'vmin'))
         self.vmax = int(self.config_manager.get_option('Greyscale', 'vmax'))
@@ -533,9 +534,9 @@ class ProjectGUI(Frame, object):
         self.results_window = Toplevel(self.master)
         self.results_window.title("FLD File Check Results")
         if platform.system() =='Windows':
-            self.results_window.iconbitmap('icons/icon2.ico')
+            self.results_window.iconbitmap(str(resource_path("icons", "icon2.ico")))
         else:
-            icon_image = PhotoImage(file='icons/icon2.png')
+            icon_image = PhotoImage(file=str(resource_path("icons", "icon2.png")))
             self.results_window.iconphoto(True, icon_image)
         self.results_window.geometry("400x300+300+300")
 
@@ -709,9 +710,9 @@ class ProjectGUI(Frame, object):
         self.selected_datasets = {}
         self.results_window = Toplevel(self.master)
         if platform.system() =='Windows':
-            self.results_window.iconbitmap('icons/icon2.ico')
+            self.results_window.iconbitmap(str(resource_path("icons", "icon2.ico")))
         else:
-            icon_image = PhotoImage(file='icons/icon2.png')
+            icon_image = PhotoImage(file=str(resource_path("icons", "icon2.png")))
             self.results_window.iconphoto(True, icon_image)
         self.results_window.title("Depthslice Images Check")
         self.results_window.geometry("500x400+300+300")
@@ -922,9 +923,9 @@ def start_projectGUI(root, frame_left):
     global edit_project_window
     edit_project_window = Toplevel(root)
     if platform.system() == 'Windows':
-        edit_project_window.iconbitmap('icons/icon2.ico')
+        edit_project_window.iconbitmap(str(resource_path("icons", "icon2.ico")))
     else:
-        icon_image = PhotoImage(file='icons/icon2.png')
+        icon_image = PhotoImage(file=str(resource_path("icons", "icon2.png")))
         edit_project_window.iconphoto(True, icon_image)
     edit_project_window.title('Edit project file')
     edit_project_window.geometry("1080x720")

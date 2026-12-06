@@ -6,6 +6,7 @@ peakutils
 pandas
 rasterio
 screeninfo
+platformdirs
 
 pyshp
 tqdm

@@ -7,8 +7,8 @@ from screeninfo import get_monitors
 import numpy as np
 import platform
 
-from config_manager import ConfigurationManager
-from GUI.CoordinatesLabel import CoordinatesLabel
+from apinsight.config_manager import ConfigurationManager
+from apinsight.GUI.CoordinatesLabel import CoordinatesLabel
 
 monitors = get_monitors()
 screen_res_primary = [monitors[0].height, monitors[0].width]
@@ -27,16 +27,16 @@ class SectionView(tk.Toplevel):
 
         self.title("Section View")
         if platform.system() == 'Windows':
-            self.iconbitmap('icons/icon2.ico')
+            self.iconbitmap(str(resource_path("icons", "icon2.ico")))
         else:
-            icon_image = PhotoImage(file='icons/icon2.png')
+            icon_image = PhotoImage(file=str(resource_path("icons", "icon2.png")))
             self.iconphoto(True, icon_image)
 
         self.geometry("%dx%d+0+0" % (window_width, window_height))
         self.resizable(False, False)
         self.protocol("WM_DELETE_WINDOW", self.cleanup)
 
-        self.config_manager = ConfigurationManager('config.ini')
+        self.config_manager = ConfigurationManager()
 
         self.frame_image = frame_image
         self.frame_left = frame_left

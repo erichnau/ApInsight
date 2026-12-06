@@ -6,10 +6,10 @@ import numpy as np
 from PIL import Image, ImageTk
 import platform
 
-import GPR_func.GPR_data_formats as gpr
-from GPR_func.GPR_proc import bin_by
-from GUI.SectionViewer.VelocityModelPlotter import VelocityModelPlot
-
+import apinsight.GPR_func.GPR_data_formats as gpr
+from apinsight.GPR_func.GPR_proc import bin_by
+from apinsight.GUI.SectionViewer.VelocityModelPlotter import VelocityModelPlot
+from apinsight.paths import resource_path
 
 class TopFrameToolsVelocity(tk.Frame):
     def __init__(self, master, callback_display_data, callback_pan, callback_zoom, callback_home, callback_save_image):
@@ -80,13 +80,17 @@ class TopFrameToolsVelocity(tk.Frame):
         self.home = tk.Button(zoom_pan_frame, text='Zoom to full extent', command=self.callback_home, state='disabled')
         self.home.pack(side=tk.LEFT, padx=5, pady=5)
 
-        self.zoom_image = Image.open("icons/zoom.ico").resize((20, 20), Image.LANCZOS)
+        self.zoom_image = Image.open(
+            resource_path("icons", "zoom.ico")
+        ).resize((20, 20), Image.LANCZOS)
         self.zoom_photo = ImageTk.PhotoImage(self.zoom_image)
 
         self.zoom_button = tk.Button(zoom_pan_frame, image=self.zoom_photo, command=self.toggle_zoom, state='disabled')
         self.zoom_button.pack(side=tk.LEFT, padx=5, pady=5)
 
-        self.pan_image = Image.open("icons/pan.ico").resize((20, 20), Image.LANCZOS)
+        self.pan_image = Image.open(
+            resource_path("icons", "pan.ico")
+        ).resize((20, 20), Image.LANCZOS)
         self.pan_photo = ImageTk.PhotoImage(self.pan_image)
 
         self.pan_button = tk.Button(zoom_pan_frame, image=self.pan_photo, command=self.toggle_pan, state='disabled')

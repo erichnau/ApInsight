@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apinsight"
+version = "1.2.0"
+description = "Interactive analysis and visualization of three-dimensional ground-penetrating radar data"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+
+authors = [
+    {name = "Erich Nau"},
+    {name = "Markus Angermann"}
+]
+
+maintainers = [
+    {name = "Erich Nau"}
+]
+
+keywords = [
+    "archaeology",
+    "geophysics",
+    "GPR",
+    "ground-penetrating radar",
+    "visualization",
+    "GIS",
+    "research software"
+]
+
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14"
+]
+
+dependencies = [
+    "numpy",
+    "pillow",
+    "scipy",
+    "matplotlib",
+    "peakutils",
+    "pandas",
+    "rasterio",
+    "screeninfo",
+    "pyshp",
+    "tqdm",
+    "xarray",
+    "platformdirs"
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+dev = ["pytest", "build", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/erichnau/ApInsight"
+Repository = "https://github.com/erichnau/ApInsight"
+Issues = "https://github.com/erichnau/ApInsight/issues"
+Documentation = "https://github.com/erichnau/ApInsight#readme"
+"Sample Data" = "https://github.com/erichnau/ApInsight-SampleData"
+Archive = "https://doi.org/10.5281/zenodo.10639764"
+
+[project.gui-scripts]
+apinsight = "apinsight.main:start_apinsight"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["apinsight*"]
+
+[tool.setuptools.package-data]
+apinsight = ["icons/*"]

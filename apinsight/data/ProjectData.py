@@ -6,11 +6,11 @@ import numpy as np
 from scipy.ndimage import gaussian_filter
 import matplotlib.pyplot as plt
 
-from data.data_structure import load_json
-from GPR_func import read_fld
-from config_manager import ConfigurationManager
+from apinsight.data.data_structure import load_json
+from apinsight.GPR_func import read_fld
+from apinsight.config_manager import ConfigurationManager
 
-from GPR_func._2D_vertical import filter_nan_and_zero_rows
+from apinsight.GPR_func._2D_vertical import filter_nan_and_zero_rows
 
 
 class ProjectData:
@@ -58,7 +58,7 @@ class ProjectData:
 
 class Project:
     def __init__(self, project_data):
-        self.config_manager = ConfigurationManager('config.ini')
+        self.config_manager = ConfigurationManager()
         self.use_compiled_exe = self.config_manager.get_boolean_option('Application', 'use_compiled_exe')
 
         self.ap_prj_file = project_data.get('ap_prj_file')

@@ -6,11 +6,13 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
 
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ["3.12", "3.14"]
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12", "3.13", "3.14"]
 
     steps:
       - name: Check out repository
@@ -21,12 +23,24 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install dependencies
+      - name: Install build tools
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          pip install pytest
+          python -m pip install build pytest twine
 
-      - name: Run tests
-        run: |
-          python -m pytest
+      - name: Build distribution
+        run: python -m build
+
+      - name: Validate distribution
+        run: python -m twine check dist/*
+
+      - name: Install wheel
+        shell: bash
+        run: python -m pip install dist/*.whl
+
+      - name: Check dependencies
+        run: python -m pip check
+
+      - name: Run tests against installed package
+        working-directory: ${{ runner.temp }}
+        run: python -m pytest "${{ github.workspace }}/tests" --import-mode=importlib -v

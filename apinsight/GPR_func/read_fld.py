@@ -5,29 +5,79 @@ import os
 import rasterio
 from rasterio.transform import from_origin
 
-from cpp_fld_to_npy import fld_to_npy
-from GUI.error_handling import confirm_python_processing
+import logging
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from apinsight.GPR_func import fld_to_npy
 
 def define_fld_parameters_cpp(file_path, overwrite=False):
-    base_name = os.path.splitext(file_path)[0]  # Get the path without the extension
-    output_npy = base_name + '.npy'
+    """Read an FLD volume using the optional C++ converter.
 
-    if not os.path.exists(output_npy) or overwrite:
-        print('Using C++ version for processing.')
-        fld_to_npy.process_fld_with_cpp(file_path, output_npy)
-        print('FLD preprocessed.')
+    Falls back to Python processing if the compiled converter
+    is unavailable or conversion fails.
+    """
+    base_name = os.path.splitext(file_path)[0]
+    output_npy = Path(base_name + ".npy")
+
+    if not output_npy.exists() or overwrite:
+
+        if not fld_to_npy.converter_available():
+            logging.warning(
+                "C++ converter unavailable. Using Python processing."
+            )
+            return define_fld_parameters(file_path, overwrite=overwrite)
+
+        try:
+            print("Using C++ version for processing.")
+
+            # Convert to a temporary file before replacing the
+            # existing NPY file.
+            with TemporaryDirectory(dir=output_npy.parent) as temp_dir:
+                temporary_npy = Path(temp_dir) / output_npy.name
+
+                fld_to_npy.process_fld_with_cpp(
+                    file_path, temporary_npy
+                )
+
+                # Check that the generated file can be loaded.
+                converted_data = np.load(
+                    temporary_npy, mmap_mode="r"
+                )
+                del converted_data
+
+                os.replace(temporary_npy, output_npy)
+
+            print("FLD preprocessed.")
+
+        except (OSError, RuntimeError, ValueError, EOFError) as error:
+            logging.warning(
+                "C++ conversion failed: %s. Using Python processing.",
+                error
+            )
+            return define_fld_parameters(file_path, overwrite=overwrite)
+
     else:
         print(f"File {output_npy} already exists. Skipping...")
 
-    fld_data = np.load(output_npy, mmap_mode='r')
+    fld_data = np.load(output_npy, mmap_mode="r")
 
-    with open(file_path, mode='rb') as f:
+    with open(file_path, mode="rb") as f:
         file_content = f.read()
 
-    xpixels, ypixels, zpixels, pixelsize, x_coor, y_coor, pixelsize_z = read_fld_header(file_content)
-    data_start, data_type, pixelsize_z, depth_table, time_table, _ = read_fld_data_specs(file_content, zpixels)
+    xpixels, ypixels, zpixels, pixelsize, x_coor, y_coor, pixelsize_z = (
+        read_fld_header(file_content)
+    )
 
-    return fld_data, xpixels, ypixels, zpixels, pixelsize, x_coor, y_coor, pixelsize_z, data_type, depth_table, time_table
+    data_start, data_type, pixelsize_z, depth_table, time_table, _ = (
+        read_fld_data_specs(file_content, zpixels)
+    )
+
+    return (
+        fld_data, xpixels, ypixels, zpixels, pixelsize,
+        x_coor, y_coor, pixelsize_z, data_type,
+        depth_table, time_table
+    )
 
 
 def get_expected_npy_size(x, y, z):

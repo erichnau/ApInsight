@@ -1,4 +1,4 @@
-from data.ProjectData import FldData, ArbSectionData
+from apinsight.data.ProjectData import FldData, ArbSectionData
 
 
 def make_test_fld():

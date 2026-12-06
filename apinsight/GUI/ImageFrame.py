@@ -2,7 +2,7 @@ from tkinter import Frame, Canvas
 from PIL import ImageTk, Image
 import math
 
-from GUI.CoordinatesLabel import CoordinatesLabel
+from apinsight.GUI.CoordinatesLabel import CoordinatesLabel
 
 class ImageFrame(Frame):
     def __init__(self, master, frame_right, width, height, *args, **kwargs):
