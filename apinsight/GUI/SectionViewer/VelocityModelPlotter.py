@@ -3,7 +3,7 @@ from tkinter import filedialog
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 import matplotlib.pyplot as plt
 import numpy as np
-from GPR_func.GPR_proc import bin_by
+from apinsight.GPR_func.GPR_proc import bin_by
 
 class VelocityModelPlot:
     def __init__(self, master, velo_model):

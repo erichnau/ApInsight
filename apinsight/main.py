@@ -2,13 +2,14 @@ from tkinter import Tk, PhotoImage
 from screeninfo import get_monitors
 import platform
 
-from config_manager import ConfigurationManager
-from GUI.DepthsliceViewer_main import GuiLayout
+from apinsight.config_manager import ConfigurationManager
+from apinsight.GUI.DepthsliceViewer_main import GuiLayout
+from apinsight.paths import resource_path
 
 monitors = get_monitors()
 screen_res_primary = [monitors[0].height, monitors[0].width]
 
-config_manager = ConfigurationManager('config.ini')
+config_manager = ConfigurationManager()
 
 
 def start_apinsight():
@@ -19,10 +20,10 @@ def start_apinsight():
 
     if platform.system() == 'Windows':
         # Maximize the window on Windows
-        root.iconbitmap('icons/icon2.ico')
+        root.iconbitmap(str(resource_path("icons", "icon2.ico")))
         root.state('zoomed')
     else:
-        icon_image = PhotoImage(file='icons/icon2.png')
+        icon_image = PhotoImage(file=str(resource_path("icons", "icon2.png")))
         root.iconphoto(True, icon_image)
         root.attributes('-zoomed', True)
         config_manager.set_option('Application', 'use_compiled_exe', 'False')

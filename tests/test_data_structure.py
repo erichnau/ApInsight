@@ -2,7 +2,7 @@
 import json
 import os
 
-from data.data_structure import (
+from apinsight.data.data_structure import (
     cleanup_json,
     find_matching_npy,
     find_matching_fld,

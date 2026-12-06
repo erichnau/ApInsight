@@ -6,11 +6,11 @@ import re
 import shapefile
 
 
-from GUI.error_handling import show_error_dialog
-from GPR_func._2D_vertical import check_section_array
+from apinsight.GUI.error_handling import show_error_dialog
+from apinsight.GPR_func._2D_vertical import check_section_array
 
-from GUI.SectionViewer.SectionView import SectionView
-from data.ProjectData import ArbSectionData
+from apinsight.GUI.SectionViewer.SectionView import SectionView
+from apinsight.data.ProjectData import ArbSectionData
 
 
 class RightFrame(Frame):
