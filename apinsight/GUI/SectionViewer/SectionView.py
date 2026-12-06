@@ -7,10 +7,11 @@ from screeninfo import get_monitors
 import numpy as np
 import platform
 
-from config_manager import ConfigurationManager
-from GUI.SectionViewer.TopFrameTools import TopFrameTools
-from GUI.SectionViewer.TopFrameToolsVelocity import TopFrameToolsVelocity
-from GUI.SectionViewer.SectionCanvas import SectionCanvas
+from apinsight.config_manager import ConfigurationManager
+from apinsight.GUI.SectionViewer.TopFrameTools import TopFrameTools
+from apinsight.GUI.SectionViewer.TopFrameToolsVelocity import TopFrameToolsVelocity
+from apinsight.GUI.SectionViewer.SectionCanvas import SectionCanvas
+from apinsight.paths import resource_path
 
 monitors = get_monitors()
 screen_res_primary = [monitors[0].height, monitors[0].width]
@@ -28,9 +29,9 @@ class SectionView(tk.Toplevel):
 
         self.title("Section View")
         if platform.system() == 'Windows':
-            self.iconbitmap('icons/icon2.ico')
+            self.iconbitmap(str(resource_path("icons", "icon2.ico")))
         else:
-            icon_image = PhotoImage(file='icons/icon2.png')
+            icon_image = PhotoImage(file=str(resource_path("icons", "icon2.png")))
             self.iconphoto(True, icon_image)
 
         # Ensure the window is positioned at the left edge of the screen
@@ -43,7 +44,7 @@ class SectionView(tk.Toplevel):
         self.resizable(False, False)
         self.protocol("WM_DELETE_WINDOW", self.cleanup)
 
-        self.config_manager = ConfigurationManager('config.ini')
+        self.config_manager = ConfigurationManager()
 
         if mode == 'arbitrary':
             self.frame_image = frame_image

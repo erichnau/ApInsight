@@ -1,2 +1,14 @@
-.idea/
+# Python packaging
+build/
+dist/
+*.egg-info/
+
+# Python environments and caches
+.venv/
+venv/
 __pycache__/
+*.pyc
+.pytest_cache/
+
+# PyCharm project settings
+.idea/

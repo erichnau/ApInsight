@@ -2,7 +2,7 @@
 
 ### Interactive analysis and visualization of 3D ground-penetrating radar data
 
-![ApInsight](images/ApInsight.jpg)
+![ApInsight](https://raw.githubusercontent.com/erichnau/ApInsight/main/images/ApInsight.jpg)
 
 ## Overview
 
@@ -29,24 +29,58 @@ ApInsight is primarily developed and tested on Windows and can also be used on L
 
 ## Installation
 
-### Prerequisites
+ApInsight requires Python 3.12 or newer and is primarily developed for Windows and Linux.
 
-- Clone this repository or download the source code.
-- Python 3.9 or newer is required.
-- Continuous integration currently tests Python 3.12 and Python 3.14.
-- Install the required Python packages listed in `requirements.txt`.
+### Installation from PyPI
 
-From the ApInsight directory run:
+ApInsight can be installed from the Python Package Index (PyPI):
 
 ```bash
-pip install -r requirements.txt
+python -m pip install apinsight
 ```
 
-Then start ApInsight with:
+All required Python dependencies are installed automatically.
+
+To start the application, run:
 
 ```bash
-python main.py
+apinsight
 ```
+
+Alternatively, ApInsight can be launched as a Python module:
+
+```bash
+python -m apinsight
+```
+
+### Installation from source
+
+Clone the repository:
+
+```bash
+git clone https://github.com/erichnau/ApInsight.git
+cd ApInsight
+```
+
+Install the application:
+
+```bash
+python -m pip install .
+```
+
+For developers, an editable installation with development and testing dependencies is recommended:
+
+```bash
+python -m pip install -e ".[dev]"
+```
+
+### Optional C++ FLD converter
+
+ApInsight includes a Python implementation for reading and converting ApRadar `.fld` files. An optional compiled C++ converter is available for Windows and can accelerate FLD preprocessing.
+
+The compiled executable is not included in the standard PyPI distribution. It can be used when running ApInsight from a source repository containing the executable, or by specifying its location using the `APINSIGHT_FLD_CONVERTER` environment variable.
+
+When the compiled converter is unavailable or fails during conversion, ApInsight automatically falls back to the Python implementation.
 
 A short introductory video for users unfamiliar with setting up a Python environment is available here:
 
@@ -70,6 +104,17 @@ python -m tkinter
 
 If this command produces the same error, Tcl/Tk is missing or incorrectly configured in the Python installation rather than the error originating from ApInsight. Repairing or reinstalling Python with Tcl/Tk support should resolve the problem.
 
+### Tkinter on Linux
+
+On Linux, Tkinter may need to be installed separately through
+the operating system's package manager. On Ubuntu and Debian,
+this can typically be done using:
+
+    sudo apt install python3-tk
+
+Ensure that Tcl/Tk support is available for the Python version
+used to run ApInsight.
+
 ## Sample Data
 
 A sample archaeological GPR dataset is available from the separate [ApInsight-SampleData](https://github.com/erichnau/ApInsight-SampleData) repository.
@@ -92,7 +137,7 @@ The sample dataset is also intended to provide a reproducible example for evalua
 To start the application, run:
 
 ```bash
-python main.py
+apinsight
 ```
 
 The main application window will open and provide access to the project, depth-slice, measurement, drawing, and section tools.
@@ -103,15 +148,31 @@ https://youtu.be/lIJPaZ917v4
 
 ## Testing
 
-Automated tests cover core numerical and data-handling functionality, including coordinate conversion, arbitrary-section extraction and interpolation, topographic correction, and project-data handling.
+ApInsight includes automated tests covering:
 
-The tests can be run from the repository root with:
+Project-data handling and file management
 
-```bash
-python -m pytest
-```
+Coordinate conversion
 
-The test suite is automatically executed through GitHub Actions on pushes and pull requests and is currently tested against Python 3.12 and Python 3.14.
+Arbitrary-section extraction and interpolation
+
+Topographic correction
+
+Application resource paths
+
+Configuration management and persistence
+
+Optional C++ converter availability and Python fallback
+
+To install the application with its testing dependencies, run the following command from the repository root:
+
+python -m pip install -e ".[test]"
+
+The automated test suite can then be executed using:
+
+python -m pytest -v
+
+GitHub Actions automatically builds, validates, installs and tests the distribution on pushes and pull requests. The continuous integration workflow covers Python 3.12, 3.13 and 3.14 on Windows and Ubuntu.
 
 ## Contributing
 

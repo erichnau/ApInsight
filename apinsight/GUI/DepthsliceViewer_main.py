@@ -8,16 +8,18 @@ from screeninfo import get_monitors
 import json
 
 """imports from own scripts:"""
-from GUI.EditProjectFile import start_projectGUI
-from GUI.ImageFrame import ImageFrame
-from GUI.MeasurementTool import MeasurementWindow
-from GUI.LeftFrame import LeftFrame
-from GUI.RightFrame import RightFrame
-from GUI.SectionViewer.SectionView import SectionView
+from apinsight.GUI.EditProjectFile import start_projectGUI
+from apinsight.GUI.ImageFrame import ImageFrame
+from apinsight.GUI.MeasurementTool import MeasurementWindow
+from apinsight.GUI.LeftFrame import LeftFrame
+from apinsight.GUI.RightFrame import RightFrame
+from apinsight.GUI.SectionViewer.SectionView import SectionView
 
-from data.ProjectData import ProjectData
-from config_manager import ConfigurationManager
-from GUI.error_handling import show_error_dialog
+from apinsight.data.ProjectData import ProjectData
+from apinsight.config_manager import ConfigurationManager
+from apinsight.GUI.error_handling import show_error_dialog
+from apinsight.paths import resource_path
+from apinsight.GPR_func.fld_to_npy import converter_available
 
 monitors = get_monitors()
 screen_res_primary = [monitors[0].height, monitors[0].width]
@@ -325,35 +327,78 @@ class MenuBuilder:
         def show_information():
             info_window = tk.Toplevel(options_window)
             info_window.title("Information")
-            info_text = "A function to read and convert ApRadar fld files was also implemented in C++. " \
-                        "\nIt is used as a compiled .exe file in this program and thus not open-source any more." \
-                        "\nThe 'Use compiled exe' option allows you to enable using this compiled .exe file or to stick with a fully " \
-                        "\nopen-source Python-program (which is significantly slower converting .fld files)"
-            info_label = tk.Label(info_window, text=info_text)
+            info_text = (
+                "ApInsight includes a Python implementation for reading "
+                "and converting ApRadar FLD files.\n\n"
+                "An optional compiled C++ converter provides faster "
+                "conversion on supported Windows systems.\n\n"
+                "The standard PyPI distribution uses the Python converter. "
+                "If the optional executable is installed, it can be "
+                "enabled in the application settings.\n\n"
+                "If the compiled converter is unavailable or fails, "
+                "ApInsight automatically falls back to Python processing."
+            )
+            info_label = tk.Label(
+                info_window,
+                text=info_text,
+                wraplength=420,
+                justify="left",
+                padx=15,
+                pady=15
+            )
             info_label.pack()
             info_button = tk.Button(info_window, text="Close", command=info_window.destroy)
             info_button.pack()
 
-        self.config_manager = ConfigurationManager('config.ini')
+        self.config_manager = ConfigurationManager()
         self.use_compiled_exe = self.config_manager.get_boolean_option('Application', 'use_compiled_exe')
+
+        cpp_available = converter_available()
+
+        if not cpp_available:
+            self.use_compiled_exe = False
+
         self.vmin = int(self.config_manager.get_option('Greyscale', 'vmin'))
         self.vmax = int(self.config_manager.get_option('Greyscale', 'vmax'))
 
         options_window = tk.Toplevel(self.master)
         options_window.title("Options")
         if platform.system() == 'Windows':
-            options_window.iconbitmap('icons/icon2.ico')
+            options_window.iconbitmap(str(resource_path("icons", "icon2.ico")))
         else:
-            icon_image = PhotoImage(file='icons/icon2.png')
+            icon_image = PhotoImage(file=str(resource_path("icons", "icon2.png")))
             options_window.iconphoto(True, icon_image)
-        options_window.geometry('300x250')  # Adjusted size to accommodate new frame
+        options_window.geometry('340x290')  # Adjusted size to accommodate new frame
 
-        # Use compiled exe
-        label_exe = tk.Label(options_window, text="Use compiled exe:")
+        # Optional compiled FLD converter
+        label_exe = tk.Label(
+            options_window,
+            text="Use compiled FLD converter:"
+        )
         label_exe.pack()
-        use_compiled_exe_var = tk.BooleanVar(value=self.use_compiled_exe)
-        checkbutton_exe = tk.Checkbutton(options_window, variable=use_compiled_exe_var)
+
+        use_compiled_exe_var = tk.BooleanVar(
+            value=self.use_compiled_exe
+        )
+
+        checkbutton_exe = tk.Checkbutton(
+            options_window,
+            variable=use_compiled_exe_var,
+            state="normal" if cpp_available else "disabled"
+        )
         checkbutton_exe.pack()
+
+        converter_status = (
+            "C++ converter available"
+            if cpp_available
+            else "Not installed – using Python converter"
+        )
+
+        tk.Label(
+            options_window,
+            text=converter_status,
+            fg="gray"
+        ).pack()
 
         info_button = tk.Button(options_window, text="Information", command=show_information)
         info_button.pack()

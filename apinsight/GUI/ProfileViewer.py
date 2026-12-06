@@ -8,8 +8,8 @@ from matplotlib import pyplot as plt
 import numpy as np
 from os import path
 
-import GPR_func.GPR_data_formats
-from GPR_func.GPR_proc import bin_by
+import apinsight.GPR_func.GPR_data_formats
+from apinsight.GPR_func.GPR_proc import bin_by
 
 from matplotlib.backend_bases import MouseButton
 from math import sqrt

@@ -9,8 +9,8 @@ from matplotlib.backend_bases import MouseButton
 from math import sqrt
 import time
 
-from GUI.CoordinatesLabel import CoordinatesLabel
-from GUI.SectionViewer.DTMFileSelector import DTMFileSelector
+from apinsight.GUI.CoordinatesLabel import CoordinatesLabel
+from apinsight.GUI.SectionViewer.DTMFileSelector import DTMFileSelector
 
 
 class SectionCanvas(tk.Canvas):

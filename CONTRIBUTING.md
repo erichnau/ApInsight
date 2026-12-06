@@ -24,12 +24,21 @@ Before submitting a pull request:
 
 1. briefly describe the proposed change in an issue when the change is substantial;
 2. keep changes focused on a specific problem or feature;
-3. run the automated tests with:
+3. install ApInsight in editable mode with the development dependencies from the repository root:
 
-   `python -m pytest`
+   ```bash
+   python -m pip install -e ".[dev]"
+   ```
 
-4. add or update tests where appropriate for new numerical or data-processing functionality;
-5. update documentation where the behaviour or user workflow changes.
+4. run the automated tests before submitting changes:
+
+   ```bash
+   python -m pytest -v
+   ```
+
+5. add or update tests where appropriate for new or modified functionality, particularly numerical algorithms, data processing, configuration management and application resources;
+6. update documentation where the behaviour or user workflow changes;
+7. ensure that all automated GitHub Actions checks pass before merging changes.
 
 Pull requests are automatically tested using GitHub Actions.
 
