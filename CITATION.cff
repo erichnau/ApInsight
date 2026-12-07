@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use ApInsight in your research, please cite this software."
+title: "ApInsight: Interactive analysis and visualization of three-dimensional ground-penetrating radar data"
+type: software
+
+authors:
+  - family-names: Nau
+    given-names: Erich
+    affiliation: "Norwegian Institute for Cultural Heritage Research (NIKU), Norway"
+    orcid: "https://orcid.org/0000-0002-1573-3544"
+
+  - family-names: Angermann
+    given-names: Markus
+    affiliation: "Angermann IT-Services GmbH, Vienna, Austria"
+
+version: "1.2.0"
+date-released: "2026-12-07"
+license: MIT
+
+repository-code: "https://github.com/erichnau/ApInsight"
+url: "https://pypi.org/project/apinsight/"
+
+abstract: >-
+  ApInsight is an open-source Python application for the interactive
+  visualization and analysis of processed three-dimensional
+  ground-penetrating radar (GPR) datasets. Developed primarily for
+  archaeological prospection, it bridges the gap between specialist
+  geophysical processing and archaeological interpretation.
+  The software provides linked horizontal depth-slice and arbitrary
+  vertical section views, topographic correction, project management,
+  measurement tools, and GIS-compatible export.
+
+keywords:
+  - archaeology
+  - ground-penetrating radar
+  - geophysical prospection
+  - archaeological geophysics
+  - scientific visualization
+  - Python
+  - GIS
+  - research software
