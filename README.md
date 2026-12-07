@@ -1,3 +1,5 @@
+[![PyPI version](https://img.shields.io/pypi/v/apinsight)](https://pypi.org/project/apinsight/)
+
 # ApInsight
 
 ### Interactive analysis and visualization of 3D ground-penetrating radar data
